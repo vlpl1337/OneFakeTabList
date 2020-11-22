@@ -1,0 +1,155 @@
+package ua.darkphantom1337.onefaketablist;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import org.bukkit.Bukkit;
+import org.bukkit.scheduler.BukkitRunnable;
+
+public class Dialog {
+
+	private Integer period = 0;
+	private String msg = "none";
+	@SuppressWarnings("unused")
+	private Integer mcount = 0;
+	private String answers = "none";
+	private Integer answercount = 0;
+	private String currentanswer = "none";
+	private Integer answ_num = 0;
+	@SuppressWarnings("unused")
+	private String dialog_id = "none";
+	private Dialog predicate = null;
+	private Main plugin;
+	private Boolean isEnd = false;
+	private Boolean isMain = false;
+	private Boolean isSend = false;
+	private List<FakePlayer> answered = new ArrayList<FakePlayer>();
+	private List<Dialog> childrens = new ArrayList<Dialog>();
+	private BukkitRunnable task = null;
+	private FakePlayer tolko_ne_on = null;
+
+	public Dialog(String dialog_id, Main plugin, Boolean start) {
+		init(dialog_id, plugin);
+		this.isMain = true;
+		if (start)
+			this.startDialog();
+		else {
+			setEnd(true);
+		}
+	}
+
+	public void init(String dialog_id, Main plugin) {
+		this.dialog_id = dialog_id;
+		this.plugin = plugin;
+		this.period = plugin.cfg.getPeriod(dialog_id);
+		this.msg = Main.color(plugin.cfg.getStringValue("Dialogs." + dialog_id + ".Msg"));
+		this.mcount = plugin.cfg.getIntValue("Dialogs." + dialog_id + ".MemberCount");
+		this.answers = plugin.cfg.getStringValue("Dialogs." + dialog_id + ".Answers");
+		this.answercount = answers.contains(",") ? answers.split(",").length : answers.equals("none") ? 0 : 1;
+		this.currentanswer = answercount != 0 ? answers.split(",")[0] : "none";
+	}
+
+	public Dialog(String dialog_id, Main plugin, Dialog predicate, FakePlayer p1) {
+		init(dialog_id, plugin);
+		this.predicate = predicate;
+		this.tolko_ne_on = p1;
+		this.startDialog();
+	}
+
+	private Dialog get() {
+		return this;
+	}
+
+	public void startDialog() {
+		task = new BukkitRunnable() {
+
+			@Override
+			public void run() {
+				if (predicate != null) {
+					predicate.setEnd(false);
+				}
+				if (isEnd()) {
+					this.cancel();
+				}
+				FakePlayer p = plugin.getOnlineFakePlayers()
+						.get(plugin.cfg.getRandom(0, plugin.getOnlineFakePlayers().size() - 1));
+				if (isSend == false) {
+					if (answered.contains(p))
+						p = plugin.getOnlineFakePlayers()
+								.get(plugin.cfg.getRandom(0, plugin.getOnlineFakePlayers().size() - 1));
+					if (tolko_ne_on != null)
+						while (tolko_ne_on.getName().equals(p.getName()) == true) {
+							p = plugin.getOnlineFakePlayers()
+									.get(plugin.cfg.getRandom(0, plugin.getOnlineFakePlayers().size() - 1));
+						}
+					Bukkit.broadcastMessage(plugin.cfg.getStringValue("ChatMessageFormat")
+							.replaceAll("%prefix%", p.getPrefix()).replaceAll("%name%", p.getName())
+							.replaceAll("%suffix%", p.getSuffix()).replaceAll("%msg%", msg));
+					answered.add(p);
+					isSend = true;
+					
+					if (answers.equals("none"))
+						setEnd(true);
+				}
+				if (!currentanswer.equals("none")) {
+					childrens.add(new Dialog(currentanswer, plugin, get(), p));
+					answ_num = answ_num + 1;
+					currentanswer = answ_num + 1 < answercount ? answers.split(",")[answ_num] : "none";
+				} else {
+					if (isMain == false)
+						isEnd = true;
+					else {
+						Boolean is_all_end = false;
+						for (Dialog d : childrens) {
+							if (d.currentanswer.equals("none"))
+								is_all_end = true;
+							else {
+								is_all_end = false;
+								break;
+							}
+						}
+						if (is_all_end) {
+							setEnd(true);
+							this.cancel();
+						}
+					}
+					if (predicate != null) {
+						predicate.handleEnd();
+					}
+					if (isMain == false)
+						this.cancel();
+				}
+				if (isEnd()) {
+					this.cancel();
+				}
+			}
+		};
+		task.runTaskTimer(plugin, 20 * period, 20 * period);
+	}
+
+	public Boolean isEnd() {
+		return this.isEnd;
+	}
+
+	public void setEnd(Boolean value) {
+		this.isEnd = value;
+	}
+
+	public void handleEnd() {
+		Boolean is_all_end = false;
+		for (Dialog d : childrens) {
+			if (d.isEnd())
+				is_all_end = true;
+			else {
+				is_all_end = false;
+				break;
+			}
+		}
+		if (is_all_end) {
+			this.setEnd(true);
+			this.task.cancel();
+			childrens.clear();
+		}
+	}
+
+}
