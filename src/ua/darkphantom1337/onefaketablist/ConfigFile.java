@@ -79,7 +79,9 @@ public class ConfigFile {
 		getCfgFile().set("QuitSettings.Delay", "20/32");
 		getCfgFile().set("QuitSettings.Msg", "§e%fake_player_name% quit!");
 		getCfgFile().set("QuitSettings.Already", "&cИгрок уже играет на сервере");
-		getCfgFile().set("ChatMessageFormat", "%suffix% %name% %prefix%: %msg%");
+		getCfgFile().set("Commands.msg.Answer", "§aВаше сообщение отправлено..");
+		getCfgFile().set("Commands.OTHER.Answer", "§cИзвините, произошла ошибка при отправке сообщения.");
+		getCfgFile().set("ChatMessageFormat", "%prefix% %name% %suffix%: %msg%");
 		getCfgFile().set("EnabledDialogs", Arrays.asList(new String[] { "d1"}));
 		getCfgFile().set("DialogPeriod", 60);
 		getCfgFile().set("Dialogs.d1.Period", "4/7");
@@ -123,6 +125,8 @@ public class ConfigFile {
 		for (String player : getCfgFile().getStringList("EnabledFakePlayers")) {
 			try {
 				String[] tab = getStringValue("FakePlayers." + player + ".Tab").split("/");
+				String[] chat = getStringValue("FakePlayers." + player + ".Chat").split("/");
+
 				String ping = getCfgFile().getString("FakePlayers." + player + ".Ping");
 				Integer int_ping = 0;
 				if (!getCfgFile().isInt("FakePlayers." + player + ".Ping")) {
@@ -132,7 +136,10 @@ public class ConfigFile {
 					}
 				} else
 					int_ping = Integer.parseInt(ping);
-				fake_players.add(new FakePlayer(tab[0], player, tab[1], int_ping));
+				FakePlayer p = new FakePlayer(tab[0], player, tab[1], int_ping);
+				p.setChatPrefix(chat[0].equals("none") ? "" : chat[0]);
+				p.setChatSuffix(chat[1].equals("none") ? "" : chat[1]);
+				fake_players.add(p);
 			} catch (Exception e) {
 				Bukkit.getConsoleSender().sendMessage("§a[§eOFT§f] -> §cError in creating FakePlayer[" + player
 						+ "]! \nError:" + e.getLocalizedMessage());
@@ -170,6 +177,10 @@ public class ConfigFile {
 
 	public Integer getIntValue(String path) {
 		return getCfgFile().getInt(path);
+	}
+	
+	public Boolean isSet(String path) {
+		return getCfgFile().isSet(path);
 	}
 	
 	public List<String> getEnabledTimeParts(){

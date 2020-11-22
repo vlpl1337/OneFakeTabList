@@ -29,7 +29,7 @@ public class FakeQuitHandler extends BukkitRunnable {
 			if (!online_players.isEmpty()) {
 				if (plugin.getSecondsToNextRemove() <= 0
 						&& plugin.getOnlineFakePlayers().size() > plugin.getMinFakePlayer()) {
-					if (Bukkit.getOnlinePlayers().size() != 0) {
+					if (Bukkit.getOnlinePlayers().size() >= 0) {
 						Integer removed = 0;
 						Collections.shuffle(online_players);
 						for (FakePlayer p : online_players) {

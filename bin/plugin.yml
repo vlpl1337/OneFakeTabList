@@ -1,8 +1,8 @@
 name: OneFakeTablist
-version: 1.0.0
+version: 1.0.3
 author: DarkPhantom1337
 description: Fake tablist
-depend: [ProtocolLib]
+depend: [ProtocolLib,PingAPI]
 main: ua.darkphantom1337.onefaketablist.Main
 commands:
   fakestats:

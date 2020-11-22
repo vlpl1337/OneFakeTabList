@@ -42,7 +42,9 @@ public class Dialog {
 		this.dialog_id = dialog_id;
 		this.plugin = plugin;
 		this.period = plugin.cfg.getPeriod(dialog_id);
-		this.msg = Main.color(plugin.cfg.getStringValue("Dialogs." + dialog_id + ".Msg"));
+		String mssg = Main.color(plugin.cfg.getStringValue("Dialogs." + dialog_id + ".Msg"));
+		Integer count = mssg.split("/").length, rand = plugin.cfg.getRandom(0, count-1);
+		this.msg = mssg.split("/")[rand];
 		this.mcount = plugin.cfg.getIntValue("Dialogs." + dialog_id + ".MemberCount");
 		this.answers = plugin.cfg.getStringValue("Dialogs." + dialog_id + ".Answers");
 		this.answercount = answers.contains(",") ? answers.split(",").length : answers.equals("none") ? 0 : 1;
@@ -83,8 +85,8 @@ public class Dialog {
 									.get(plugin.cfg.getRandom(0, plugin.getOnlineFakePlayers().size() - 1));
 						}
 					Bukkit.broadcastMessage(plugin.cfg.getStringValue("ChatMessageFormat")
-							.replaceAll("%prefix%", p.getPrefix()).replaceAll("%name%", p.getName())
-							.replaceAll("%suffix%", p.getSuffix()).replaceAll("%msg%", msg));
+							.replaceAll("%prefix%", p.getChatPrefix()).replaceAll("%name%", p.getName())
+							.replaceAll("%suffix%", p.getChatSuffix()).replaceAll("%msg%", msg));
 					answered.add(p);
 					isSend = true;
 					

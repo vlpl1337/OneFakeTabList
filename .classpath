@@ -4,5 +4,6 @@
 	<classpathentry kind="src" path="src"/>
 	<classpathentry kind="lib" path="C:/Users/DarkPhantom1337/Desktop/1.12.2/Paper-1.12.2-b1618.jar"/>
 	<classpathentry kind="lib" path="C:/Users/DarkPhantom1337/Desktop/1.12.2/plugins/ProtocolLib.jar"/>
+	<classpathentry kind="lib" path="C:/Users/DarkPhantom1337/Desktop/PingAPI.jar"/>
 	<classpathentry kind="output" path="bin"/>
 </classpath>

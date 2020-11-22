@@ -29,7 +29,7 @@ public class FakeJoinHandler extends BukkitRunnable {
 			if (!enabled_players.isEmpty()) {
 				if (plugin.getSecondsToNextAdd() <= 0
 						&& plugin.getOnlineFakePlayers().size() < plugin.getMaxFakePlayer()) {
-					if (Bukkit.getOnlinePlayers().size() != 0) {
+					if (Bukkit.getOnlinePlayers().size() >= 0) {
 						Integer added = 0;
 						Collections.shuffle(enabled_players);
 						for (FakePlayer p : enabled_players) {
