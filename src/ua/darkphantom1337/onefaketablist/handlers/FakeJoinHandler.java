@@ -20,7 +20,7 @@ public class FakeJoinHandler extends BukkitRunnable {
 	public FakeJoinHandler(Main plugin, Integer delay, Integer period) {
 		this.plugin = plugin;
 		this.runTaskTimer(plugin, delay, period);
-	}
+	} 
 
 	@Override
 	public void run() {

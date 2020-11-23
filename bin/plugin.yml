@@ -1,5 +1,5 @@
 name: OneFakeTablist
-version: 1.0.3
+version: 1.0.5
 author: DarkPhantom1337
 description: Fake tablist
 depend: [ProtocolLib,PingAPI]

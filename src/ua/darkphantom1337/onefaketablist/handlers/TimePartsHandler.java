@@ -45,5 +45,5 @@ public class TimePartsHandler extends BukkitRunnable {
 			}
 		}
 	}
-
+ 
 }

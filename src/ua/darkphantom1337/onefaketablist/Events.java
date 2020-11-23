@@ -13,7 +13,7 @@ import org.henrya.pingapi.PingAPI;
 import org.henrya.pingapi.PingEvent;
 import org.henrya.pingapi.PingListener;
 
-public class Events implements Listener, PingListener{
+public class Events implements Listener, PingListener {
 
 	public Main plugin;
 
@@ -21,22 +21,25 @@ public class Events implements Listener, PingListener{
 		this.plugin = plugin;
 		PingAPI.registerListener(this);
 	}
-	
+
 	public void onPing(PingEvent event) {
-        event.getReply().setOnlinePlayers(Bukkit.getOnlinePlayers().size() + plugin.getOnlineFakePlayers().size());
-    }
+		event.getReply().setMOTD(plugin.cfg.getStringValue("MOTD").replaceAll("&", "§"));
+		event.getReply().setOnlinePlayers(Bukkit.getOnlinePlayers().size() + plugin.getOnlineFakePlayers().size());
+	}
 
 	@EventHandler
 	public void onJoin(PlayerJoinEvent e) {
 		String pname = e.getPlayer().getName();
-		if (plugin.getFakePlayerNames().contains(pname))
+		if (plugin.getFakePlayerNames().contains(pname) || plugin.getFakePlayerNames().contains(pname.toLowerCase())) {
 			e.getPlayer().kickPlayer(plugin.cfg.getStringValue("JoinSettings.Already").replaceAll("&", "§"));
+			return;
+		}
 		List<Player> pl = new ArrayList<Player>();
 		pl.add(e.getPlayer());
 		for (FakePlayer fp : plugin.getOnlineFakePlayers())
 			plugin.faketab.showPlayer(fp, pl);
 	}
-	
+
 	@EventHandler
 	public void onCmd(PlayerCommandPreprocessEvent e) {
 		String msg = e.getMessage();
@@ -44,7 +47,10 @@ public class Events implements Listener, PingListener{
 			if (msg.contains(p.getName()) || msg.contains(p.getName().toLowerCase())) {
 				e.setCancelled(true);
 				if (plugin.cfg.isSet("Commands." + msg.split(" ")[0].replaceAll("/", "") + ".Answer")) {
-					e.getPlayer().sendMessage(plugin.cfg.getStringValue("Commands." + msg.split(" ")[0].replaceAll("/", "") + ".Answer").replaceAll("&", "§"));
+					e.getPlayer()
+							.sendMessage(plugin.cfg
+									.getStringValue("Commands." + msg.split(" ")[0].replaceAll("/", "") + ".Answer")
+									.replaceAll("&", "§"));
 				} else {
 					e.getPlayer().sendMessage(plugin.cfg.getStringValue("Commands.OTHER.Answer").replaceAll("&", "§"));
 				}

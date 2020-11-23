@@ -23,13 +23,12 @@ public class FakeQuitHandler extends BukkitRunnable {
 	}
 
 	@Override
-	public void run() {
+	public void run() { 
 		try {
 			List<FakePlayer> online_players = plugin.getEnabledFakePlayers();
 			if (!online_players.isEmpty()) {
 				if (plugin.getSecondsToNextRemove() <= 0
 						&& plugin.getOnlineFakePlayers().size() > plugin.getMinFakePlayer()) {
-					if (Bukkit.getOnlinePlayers().size() >= 0) {
 						Integer removed = 0;
 						Collections.shuffle(online_players);
 						for (FakePlayer p : online_players) {
@@ -52,7 +51,7 @@ public class FakeQuitHandler extends BukkitRunnable {
 								Bukkit.getConsoleSender().sendMessage("§a[§eOFT§f] -> §cError in quit FakePlayer["
 										+ p.getName() + "]!\nError:" + e.getLocalizedMessage());
 							}
-						}
+						
 						plugin.setSecondsToNextRemove(plugin.getDefaultDelayToRemove());
 					}
 				} else

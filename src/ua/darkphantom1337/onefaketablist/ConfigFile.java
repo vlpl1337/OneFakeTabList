@@ -62,6 +62,8 @@ public class ConfigFile {
 
 	private void firstFill() {
 		getCfgFile().set("OneFakeTabList", " File: config.yml || Author: DarkPhantom1337");
+		getCfgFile().set("MOTD", "§aTHIS IS SUPER DARK MOTD");
+
 		getCfgFile().set("EnabledTimeParts", Arrays.asList(new String[] { "PartOne", "PartTwo", "PartThree", "PartFour"}));
 		getCfgFile().set("TimeSettings.PartOne.Time", "00/10");
 		getCfgFile().set("TimeSettings.PartOne.MinMaxPlayers", "3/10");
@@ -74,11 +76,12 @@ public class ConfigFile {
 		getCfgFile().set("JoinSettings.Amount", 1);
 		getCfgFile().set("JoinSettings.Delay", "7/12");
 		getCfgFile().set("JoinSettings.Msg", "§e%fake_player_name% joined to server!");
+		getCfgFile().set("JoinSettings.Already", "&cИгрок уже играет на сервере");
+
 		getCfgFile().set("QuitSettings.Amount", 1);
 		getCfgFile().set("QuitSettings.MinPlayedTime", "60/240");
 		getCfgFile().set("QuitSettings.Delay", "20/32");
 		getCfgFile().set("QuitSettings.Msg", "§e%fake_player_name% quit!");
-		getCfgFile().set("QuitSettings.Already", "&cИгрок уже играет на сервере");
 		getCfgFile().set("Commands.msg.Answer", "§aВаше сообщение отправлено..");
 		getCfgFile().set("Commands.OTHER.Answer", "§cИзвините, произошла ошибка при отправке сообщения.");
 		getCfgFile().set("ChatMessageFormat", "%prefix% %name% %suffix%: %msg%");

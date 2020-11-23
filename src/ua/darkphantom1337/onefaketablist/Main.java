@@ -101,7 +101,7 @@ public class Main extends JavaPlugin {
 					"§cError in enabling plugin! Error: " + e.getLocalizedMessage() + "\n§ePlugin disabled!");
 			this.setEnabled(false);
 		}
-	}
+	} 
 
 	public void onDisable() {
 		Bukkit.getConsoleSender()
