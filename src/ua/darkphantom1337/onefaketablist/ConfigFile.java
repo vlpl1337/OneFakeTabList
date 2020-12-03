@@ -64,7 +64,8 @@ public class ConfigFile {
 		getCfgFile().set("OneFakeTabList", " File: config.yml || Author: DarkPhantom1337");
 		getCfgFile().set("MOTD", "§aTHIS IS SUPER DARK MOTD");
 
-		getCfgFile().set("EnabledTimeParts", Arrays.asList(new String[] { "PartOne", "PartTwo", "PartThree", "PartFour"}));
+		getCfgFile().set("EnabledTimeParts",
+				Arrays.asList(new String[] { "PartOne", "PartTwo", "PartThree", "PartFour" }));
 		getCfgFile().set("TimeSettings.PartOne.Time", "00/10");
 		getCfgFile().set("TimeSettings.PartOne.MinMaxPlayers", "3/10");
 		getCfgFile().set("TimeSettings.PartTwo.Time", "11/16");
@@ -85,33 +86,33 @@ public class ConfigFile {
 		getCfgFile().set("Commands.msg.Answer", "§aВаше сообщение отправлено..");
 		getCfgFile().set("Commands.OTHER.Answer", "§cИзвините, произошла ошибка при отправке сообщения.");
 		getCfgFile().set("ChatMessageFormat", "%prefix% %name% %suffix%: %msg%");
-		getCfgFile().set("EnabledDialogs", Arrays.asList(new String[] { "d1"}));
+		getCfgFile().set("EnabledDialogs", Arrays.asList(new String[] { "d1" }));
 		getCfgFile().set("DialogPeriod", 60);
 		getCfgFile().set("Dialogs.d1.Period", "4/7");
 		getCfgFile().set("Dialogs.d1.Msg", "Всем привет! Я Ваня, с кем можно рядом жить?");
 		getCfgFile().set("Dialogs.d1.MemberCount", 3);
 		getCfgFile().set("Dialogs.d1.Answers", "d1_ans1,ans2,d1_ans3");
-		
+
 		getCfgFile().set("Dialogs.d1_ans1.Period", 8);
 		getCfgFile().set("Dialogs.d1_ans1.Msg", "Хай");
 		getCfgFile().set("Dialogs.d1_ans1.MemberCount", 0);
 		getCfgFile().set("Dialogs.d1_ans1.Answers", "none");
-		
+
 		getCfgFile().set("Dialogs.ans2.Period", 25);
 		getCfgFile().set("Dialogs.ans2.Msg", "Здравствуй!");
 		getCfgFile().set("Dialogs.ans2.MemberCount", 0);
 		getCfgFile().set("Dialogs.ans2.Answers", "s3");
-		
+
 		getCfgFile().set("Dialogs.d1_ans3.Period", "3/5");
 		getCfgFile().set("Dialogs.d1_ans3.Msg", "Приветики :-) Давай со мной!");
 		getCfgFile().set("Dialogs.d1_ans3.MemberCount", 0);
 		getCfgFile().set("Dialogs.d1_ans3.Answers", "none");
-		
+
 		getCfgFile().set("Dialogs.s3.Period", "3/5");
 		getCfgFile().set("Dialogs.s3.Msg", "У меня дом маленький сори :-(");
 		getCfgFile().set("Dialogs.s3.MemberCount", 0);
 		getCfgFile().set("Dialogs.s3.Answers", "none");
-		
+
 		getCfgFile().set("EnabledFakePlayers", Arrays.asList(new String[] { "Helper1337", "DarkCat" }));
 		getCfgFile().set("FakePlayers.Helper1337.Chat", "CHATPREFIX/CHATSUFFIX");
 		getCfgFile().set("FakePlayers.Helper1337.Tab", "TABPREFIX/TABSUFFIX");
@@ -129,7 +130,6 @@ public class ConfigFile {
 			try {
 				String[] tab = getStringValue("FakePlayers." + player + ".Tab").split("/");
 				String[] chat = getStringValue("FakePlayers." + player + ".Chat").split("/");
-
 				String ping = getCfgFile().getString("FakePlayers." + player + ".Ping");
 				Integer int_ping = 0;
 				if (!getCfgFile().isInt("FakePlayers." + player + ".Ping")) {
@@ -139,7 +139,7 @@ public class ConfigFile {
 					}
 				} else
 					int_ping = Integer.parseInt(ping);
-				FakePlayer p = new FakePlayer(tab[0], player, tab[1], int_ping);
+				FakePlayer p = new FakePlayer(tab[0], player, tab[2], chat[2], tab[1], int_ping);
 				p.setChatPrefix(chat[0].equals("none") ? "" : chat[0]);
 				p.setChatSuffix(chat[1].equals("none") ? "" : chat[1]);
 				fake_players.add(p);
@@ -151,7 +151,7 @@ public class ConfigFile {
 		}
 		return fake_players;
 	}
-	
+
 	public Integer getPeriod(String dialog_id) {
 		if (getCfgFile().isInt("Dialogs." + dialog_id + ".Period"))
 			return getIntValue("Dialogs." + dialog_id + ".Period");
@@ -164,11 +164,11 @@ public class ConfigFile {
 	public String getStringValue(String path) {
 		return getCfgFile().getString(path);
 	}
-	
+
 	public String getTimeSettings(String path) {
 		return getStringValue("TimeSettings." + path);
 	}
-	
+
 	public Integer getRandomTime(String type) {
 		String[] s = getStringValue(type + "Settings.Delay").split("/");
 		return getRandom(Integer.parseInt(s[0]), Integer.parseInt(s[1]));
@@ -181,16 +181,16 @@ public class ConfigFile {
 	public Integer getIntValue(String path) {
 		return getCfgFile().getInt(path);
 	}
-	
+
 	public Boolean isSet(String path) {
 		return getCfgFile().isSet(path);
 	}
-	
-	public List<String> getEnabledTimeParts(){
+
+	public List<String> getEnabledTimeParts() {
 		return getListValue("EnabledTimeParts");
 	}
-	
-	public List<String> getListValue(String path){
+
+	public List<String> getListValue(String path) {
 		return getCfgFile().getStringList(path);
 
 	}

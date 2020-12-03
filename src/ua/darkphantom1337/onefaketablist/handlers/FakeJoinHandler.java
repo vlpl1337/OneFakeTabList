@@ -49,7 +49,7 @@ public class FakeJoinHandler extends BukkitRunnable {
 									break;
 							} catch (Exception e) {
 								Bukkit.getConsoleSender().sendMessage("§a[§eOFT§f] -> §cError in joing FakePlayer["
-										+ p.getName() + "]!\nError:" + e.getLocalizedMessage());
+										+ p.getRealName() + "]!\nError:" + e.getLocalizedMessage());
 							}
 						}
 						plugin.setSecondsToNextAdd(plugin.getDefaultDelayToAdd());

@@ -35,18 +35,17 @@ public class FakeTab {
 	public void showPlayer(FakePlayer fakePlayer, Collection<? extends Player> players) {
 		PacketContainer playerInfo = new PacketContainer(PacketType.Play.Server.PLAYER_INFO);
 		playerInfo.getPlayerInfoAction().write(0, EnumWrappers.PlayerInfoAction.ADD_PLAYER);
-		WrappedGameProfile gameProfile = new WrappedGameProfile(fakePlayer.getUUID(), fakePlayer.getName());
+		WrappedGameProfile gameProfile = new WrappedGameProfile(fakePlayer.getUUID(), fakePlayer.getRealName());
 		PlayerInfoData playerInfoData = new PlayerInfoData(gameProfile, fakePlayer.getPing(),
-				EnumWrappers.NativeGameMode.NOT_SET, WrappedChatComponent.fromText(fakePlayer.getName()));
+				EnumWrappers.NativeGameMode.NOT_SET, WrappedChatComponent.fromText(fakePlayer.getRealName()));
 		playerInfo.getPlayerInfoDataLists().write(0, Lists.newArrayList(playerInfoData));
 		PacketContainer setPrefix = new PacketContainer(PacketType.Play.Server.PLAYER_INFO);
 		setPrefix.getPlayerInfoAction().write(0, EnumWrappers.PlayerInfoAction.UPDATE_DISPLAY_NAME);
+		String tabss = "" + (!fakePlayer.getPrefix().equals("none") ? fakePlayer.getPrefix() + " " : "").toString()
+				+ fakePlayer.getTabName()
+				+ (!fakePlayer.getSuffix().equals("none") ? " " + fakePlayer.getSuffix() : "").toString();
 		PlayerInfoData playerInfoDataPrefix = new PlayerInfoData(gameProfile, fakePlayer.getPing(),
-				EnumWrappers.NativeGameMode.NOT_SET,
-				WrappedChatComponent
-						.fromText((!fakePlayer.getPrefix().equals("none") ? fakePlayer.getPrefix() + " " : "")
-								+ fakePlayer.getName()
-								+ (!fakePlayer.getSuffix().equals("none") ? " " + fakePlayer.getSuffix() : "")));
+				EnumWrappers.NativeGameMode.NOT_SET, WrappedChatComponent.fromText(tabss));
 		setPrefix.getPlayerInfoDataLists().write(0, Lists.newArrayList(playerInfoDataPrefix));
 		for (Player player : players) {
 			try {
@@ -75,9 +74,9 @@ public class FakeTab {
 	public void hidePlayer(FakePlayer fakePlayer, Collection<? extends Player> players) {
 		PacketContainer playerInfo = new PacketContainer(PacketType.Play.Server.PLAYER_INFO);
 		playerInfo.getPlayerInfoAction().write(0, EnumWrappers.PlayerInfoAction.REMOVE_PLAYER);
-		WrappedGameProfile gameProfile = new WrappedGameProfile(fakePlayer.getUUID(), fakePlayer.getName());
+		WrappedGameProfile gameProfile = new WrappedGameProfile(fakePlayer.getUUID(), fakePlayer.getRealName());
 		PlayerInfoData playerInfoData = new PlayerInfoData(gameProfile, 1, EnumWrappers.NativeGameMode.NOT_SET,
-				WrappedChatComponent.fromText(fakePlayer.getName()));
+				WrappedChatComponent.fromText(fakePlayer.getRealName()));
 		playerInfo.getPlayerInfoDataLists().write(0, Lists.newArrayList(playerInfoData));
 		for (Player player : players) {
 			try {

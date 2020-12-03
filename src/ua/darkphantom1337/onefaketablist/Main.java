@@ -72,7 +72,7 @@ public class Main extends JavaPlugin {
 				setQuitAmount(cfg.getIntValue("QuitSettings.Amount"));
 				this.EnabledFakePlayers = cfg.getEnabledFakePlayers();
 				for (FakePlayer p : getEnabledFakePlayers())
-					FakePlayerNames.add(p.getName());
+					FakePlayerNames.add(p.getRealName());
 				Bukkit.getConsoleSender().sendMessage(prefix + "§eLoading config values...§aSUCCESSFULLY");
 			} catch (Exception e) {
 				Bukkit.getConsoleSender().sendMessage(prefix + "§eLoading config values...§aFAILED");
@@ -223,6 +223,6 @@ public class Main extends JavaPlugin {
 	}
 
 	public String replaceValues(String toreplace, FakePlayer p) {
-		return toreplace.replaceAll("%fake_player_name%", p.getName()).replaceAll("&", "§");
+		return toreplace.replaceAll("%fake_player_name%", p.getRealName()).replaceAll("&", "§");
 	}
 }

@@ -37,7 +37,7 @@ public class FakeStatsCMD implements CommandExecutor {
 						pltime = minutes + " м. " + (double)sec%60 + "с.";
 					} else 
 						pltime = (double)sec + "с.";
-					s += "§f" + k + ". §e" + p.getName() + " §fP: §e" + p.getPing() + " §fT: §e" + pltime+ "\n";
+					s += "§f" + k + ". §e" + p.getRealName() + " §fP: §e" + p.getPing() + " §fT: §e" + pltime+ "\n";
 					k++;
 				}
 				sender.sendMessage("§a[§eOFT§a]§f -> §aСтатистика:\n§aОнлайн фейк-игроков: §e"

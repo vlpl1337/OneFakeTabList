@@ -11,7 +11,9 @@ public class FakePlayer {
 
 	private String prefix;
 	private String chatprefix;
-	private String name;
+	private String tabname;
+	private String chatname;
+	private String realname;
 	private String suffix;
 	private String chatsuffix;
 	private UUID uuid;
@@ -19,11 +21,13 @@ public class FakePlayer {
 	private Integer playedTime;
 	private Integer ping;
 
-	public FakePlayer(String prefix, String name, String suffix, Integer ping) {
-		this.prefix = Main.color(prefix);
-		this.name = Main.color(name);
-		this.suffix = Main.color(suffix);
-		this.uuid = UUID.nameUUIDFromBytes(("OfflinePlayer:" + name).getBytes());
+	public FakePlayer(String prefix,String realname, String tabname, String chatname, String suffix, Integer ping) {
+		this.prefix = prefix.replaceAll("&", "§");
+		this.tabname = tabname.replaceAll("&", "§");
+		this.chatname = chatname.replaceAll("&", "§");
+		this.realname = realname.replaceAll("&", "§");
+		this.suffix = suffix.replaceAll("&", "§");
+		this.uuid = UUID.nameUUIDFromBytes(("OfflinePlayer:" + realname).getBytes());
 		this.isOnline = false;
 		this.playedTime = 0;
 		this.ping = ping;
@@ -37,8 +41,16 @@ public class FakePlayer {
 		return chatprefix;
 	}
 
-	public String getName() {
-		return name;
+	public String getRealName() {
+		return realname;
+	}
+	
+	public String getTabName() {
+		return tabname;
+	}
+	
+	public String getChatName() {
+		return chatname;
 	}
 
 	public UUID getUUID() {
@@ -61,12 +73,12 @@ public class FakePlayer {
 		isOnline = value;
 		return this;
 	}
-	
+
 	public FakePlayer setChatPrefix(String value) {
 		chatprefix = value;
 		return this;
 	}
-	
+
 	public FakePlayer setChatSuffix(String value) {
 		chatsuffix = value;
 		return this;
@@ -97,17 +109,17 @@ public class FakePlayer {
 		if (o == null || getClass() != o.getClass())
 			return false;
 		FakePlayer that = (FakePlayer) o;
-		return Objects.equals(getName(), that.getName());
+		return Objects.equals(getRealName(), that.getRealName());
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(getName());
+		return Objects.hash(getRealName());
 	}
 
 	@Override
 	public String toString() {
-		return "FakePlayer{" + "prefix='" + prefix + '\'' + ", name='" + name + '\'' + ", suffix='" + suffix + '\''
+		return "FakePlayer{" + "prefix='" + prefix + '\'' + ", name='" + realname + '\'' + ", suffix='" + suffix + '\''
 				+ '}';
 	}
 }

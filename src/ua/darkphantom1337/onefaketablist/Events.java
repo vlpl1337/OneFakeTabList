@@ -44,7 +44,7 @@ public class Events implements Listener, PingListener {
 	public void onCmd(PlayerCommandPreprocessEvent e) {
 		String msg = e.getMessage();
 		for (FakePlayer p : plugin.getOnlineFakePlayers()) {
-			if (msg.contains(p.getName()) || msg.contains(p.getName().toLowerCase())) {
+			if (msg.contains(p.getRealName()) || msg.contains(p.getRealName().toLowerCase())) {
 				e.setCancelled(true);
 				if (plugin.cfg.isSet("Commands." + msg.split(" ")[0].replaceAll("/", "") + ".Answer")) {
 					e.getPlayer()

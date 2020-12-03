@@ -49,7 +49,7 @@ public class FakeQuitHandler extends BukkitRunnable {
 									break;
 							} catch (Exception e) {
 								Bukkit.getConsoleSender().sendMessage("§a[§eOFT§f] -> §cError in quit FakePlayer["
-										+ p.getName() + "]!\nError:" + e.getLocalizedMessage());
+										+ p.getRealName() + "]!\nError:" + e.getLocalizedMessage());
 							}
 						
 						plugin.setSecondsToNextRemove(plugin.getDefaultDelayToRemove());

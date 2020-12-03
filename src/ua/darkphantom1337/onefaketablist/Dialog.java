@@ -31,7 +31,6 @@ public class Dialog {
 	private List<Dialog> childrens = new ArrayList<Dialog>();
 	private BukkitRunnable task = null;
 	private FakePlayer tolko_ne_on = null;
-	private HashMap<DialogChildren, Boolean> danswers = new HashMap<DialogChildren, Boolean>();
 
 	public Dialog(String dialog_id, Main plugin, Boolean start) {
 		init(dialog_id, plugin);
@@ -95,12 +94,12 @@ public class Dialog {
 						p = plugin.getOnlineFakePlayers()
 								.get(plugin.cfg.getRandom(0, plugin.getOnlineFakePlayers().size() - 1));
 					if (tolko_ne_on != null)
-						while (tolko_ne_on.getName().equals(p.getName()) == true) {
+						while (tolko_ne_on.getRealName().equals(p.getRealName()) == true) {
 							p = plugin.getOnlineFakePlayers()
 									.get(plugin.cfg.getRandom(0, plugin.getOnlineFakePlayers().size() - 1));
 						}
 					Bukkit.broadcastMessage(plugin.cfg.getStringValue("ChatMessageFormat")
-							.replaceAll("%prefix%", p.getChatPrefix()).replaceAll("%name%", p.getName())
+							.replaceAll("%prefix%", p.getChatPrefix()).replaceAll("%name%", p.getRealName())
 							.replaceAll("%suffix%", p.getChatSuffix()).replaceAll("%msg%", msg));
 					answered.add(p);
 					isSend = true;
