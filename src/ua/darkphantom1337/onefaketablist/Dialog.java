@@ -1,7 +1,10 @@
 package ua.darkphantom1337.onefaketablist;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+
+import javax.print.attribute.HashAttributeSet;
 
 import org.bukkit.Bukkit;
 import org.bukkit.scheduler.BukkitRunnable;
@@ -16,17 +19,19 @@ public class Dialog {
 	private Integer answercount = 0;
 	private String currentanswer = "none";
 	private Integer answ_num = 0;
-	@SuppressWarnings("unused")
 	private String dialog_id = "none";
 	private Dialog predicate = null;
 	private Main plugin;
 	private Boolean isEnd = false;
 	private Boolean isMain = false;
 	private Boolean isSend = false;
+	private Boolean isOtlStart = false;
+
 	private List<FakePlayer> answered = new ArrayList<FakePlayer>();
 	private List<Dialog> childrens = new ArrayList<Dialog>();
 	private BukkitRunnable task = null;
 	private FakePlayer tolko_ne_on = null;
+	private HashMap<DialogChildren, Boolean> danswers = new HashMap<DialogChildren, Boolean>();
 
 	public Dialog(String dialog_id, Main plugin, Boolean start) {
 		init(dialog_id, plugin);
@@ -56,6 +61,16 @@ public class Dialog {
 		this.predicate = predicate;
 		this.tolko_ne_on = p1;
 		this.startDialog();
+	}
+	public Dialog(String dialog_id, Main plugin, Boolean start, Boolean isdelaystart) {
+		init(dialog_id, plugin);
+		this.isMain = true;
+		if (start)
+			this.startDialog();
+		else {
+			setEnd(true);
+		}
+		isOtlStart= isdelaystart;
 	}
 
 	private Dialog get() {
@@ -89,7 +104,6 @@ public class Dialog {
 							.replaceAll("%suffix%", p.getChatSuffix()).replaceAll("%msg%", msg));
 					answered.add(p);
 					isSend = true;
-					
 					if (answers.equals("none"))
 						setEnd(true);
 				}
@@ -131,6 +145,10 @@ public class Dialog {
 
 	public Boolean isEnd() {
 		return this.isEnd;
+	}
+	
+	public Boolean isOtlStart() {
+		return this.isOtlStart;
 	}
 
 	public void setEnd(Boolean value) {

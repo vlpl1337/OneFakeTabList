@@ -40,6 +40,9 @@ public class Main extends JavaPlugin {
 	private List<String> FakePlayerNames = new ArrayList<String>();
 
 	public HashMap<String, Dialog> enabled_dialogs = new HashMap<String, Dialog>();
+	public String nextdialogid = "none";
+	
+	public List<String> last_dialogs_id = new ArrayList<String>();
 	
 	public void onLoad() {
 		try {
@@ -89,7 +92,7 @@ public class Main extends JavaPlugin {
 			new FakeJoinHandler(this, 20, 20);
 			new FakeQuitHandler(this, 20, 20);
 			new PlayedTimeHandler(this, 20, 20);
-			new DialogHandler(this, 20*cfg.getIntValue("DialogPeriod"), 20*cfg.getIntValue("DialogPeriod"));
+			new DialogHandler(this, 20*cfg.getIntValue("DialogPeriod")/2, 20*cfg.getIntValue("DialogPeriod"));
 			Bukkit.getConsoleSender().sendMessage("§a[§eOFT§a] §f-> §aRegistering events...");
 			Bukkit.getPluginManager().registerEvents(new Events(this), this);
 			Bukkit.getConsoleSender().sendMessage("§a[§eOFT§a] §f-> §aRegistering commands...");

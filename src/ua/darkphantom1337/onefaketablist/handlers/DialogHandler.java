@@ -4,6 +4,8 @@
  */
 package ua.darkphantom1337.onefaketablist.handlers;
 
+import java.util.List;
+
 import org.bukkit.scheduler.BukkitRunnable;
 
 import ua.darkphantom1337.onefaketablist.Dialog;
@@ -20,29 +22,45 @@ public class DialogHandler extends BukkitRunnable {
 
 	@Override
 	public void run() {
-		Boolean is_all_end = false;
-		for (String s : plugin.cfg.getListValue("EnabledDialogs")) {
-			if (plugin.enabled_dialogs.containsKey(s)) {
-				if (plugin.enabled_dialogs.get(s).isEnd())
-					is_all_end = true;
-				else {
-					if (is_all_end) {
-						plugin.enabled_dialogs.put(s, new Dialog(s, plugin, true));
-						is_all_end = false;
-						break;
-					} else break;
+		List<String> values = plugin.cfg.getListValue("EnabledDialogs");
+		if (plugin.enabled_dialogs.isEmpty()) {
+			if (values.size() > 0) {
+				String one = values.get(0);
+				plugin.enabled_dialogs.put("1", new Dialog(one, plugin, true));
+				plugin.last_dialogs_id.add(one);
+				if (values.size() >= 2) {
+					plugin.nextdialogid = values.get(1);
 				}
-			} else {
-				plugin.enabled_dialogs.put(s, new Dialog(s, plugin, true));
-				for (String s1 : plugin.cfg.getListValue("EnabledDialogs"))
-					if (!s1.equals(s))
-						plugin.enabled_dialogs.put(s1, new Dialog(s1, plugin, false));
-				break;
 			}
-		}
-		if (is_all_end) {
-			String s = plugin.cfg.getListValue("EnabledDialogs").get(0);
-			plugin.enabled_dialogs.put(s, new Dialog(s, plugin, true));
+			return;
+		} else {
+			if (plugin.enabled_dialogs.get("1").isEnd()) {
+				plugin.enabled_dialogs.clear();
+				String nextid = plugin.nextdialogid;
+				if (!nextid.equals("none")) {
+					plugin.enabled_dialogs.put("1", new Dialog(nextid, plugin, true));
+					plugin.last_dialogs_id.add(nextid);
+					Boolean is_new = false;
+					for (String s : values) {
+						if (!plugin.last_dialogs_id.contains(s)) {
+							plugin.nextdialogid = s;
+							is_new = false;
+							break;
+						}
+						is_new = true;
+					}
+					if (is_new) {
+						plugin.nextdialogid = values.get(0);
+						plugin.last_dialogs_id.clear();
+					}
+				} else {
+					String one = values.get(0);
+					plugin.enabled_dialogs.put("1", new Dialog(one, plugin, true));
+					plugin.last_dialogs_id.add(one);
+					if (values.size() == 2)
+						plugin.nextdialogid = values.get(1);
+				}
+			}
 		}
 	}
 
