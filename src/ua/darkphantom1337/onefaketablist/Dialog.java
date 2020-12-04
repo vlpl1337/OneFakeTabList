@@ -47,7 +47,7 @@ public class Dialog {
 		this.plugin = plugin;
 		this.period = plugin.cfg.getPeriod(dialog_id);
 		String mssg = Main.color(plugin.cfg.getStringValue("Dialogs." + dialog_id + ".Msg"));
-		Integer count = mssg.split("/").length, rand = plugin.cfg.getRandom(0, count-1);
+		Integer count = mssg.split("/").length, rand = plugin.cfg.getRandom(0, count - 1);
 		this.msg = mssg.split("/")[rand];
 		this.mcount = plugin.cfg.getIntValue("Dialogs." + dialog_id + ".MemberCount");
 		this.answers = plugin.cfg.getStringValue("Dialogs." + dialog_id + ".Answers");
@@ -61,6 +61,7 @@ public class Dialog {
 		this.tolko_ne_on = p1;
 		this.startDialog();
 	}
+
 	public Dialog(String dialog_id, Main plugin, Boolean start, Boolean isdelaystart) {
 		init(dialog_id, plugin);
 		this.isMain = true;
@@ -69,7 +70,7 @@ public class Dialog {
 		else {
 			setEnd(true);
 		}
-		isOtlStart= isdelaystart;
+		isOtlStart = isdelaystart;
 	}
 
 	private Dialog get() {
@@ -93,11 +94,23 @@ public class Dialog {
 					if (answered.contains(p))
 						p = plugin.getOnlineFakePlayers()
 								.get(plugin.cfg.getRandom(0, plugin.getOnlineFakePlayers().size() - 1));
-					if (tolko_ne_on != null)
-						while (tolko_ne_on.getRealName().equals(p.getRealName()) == true) {
-							p = plugin.getOnlineFakePlayers()
-									.get(plugin.cfg.getRandom(0, plugin.getOnlineFakePlayers().size() - 1));
+					if (tolko_ne_on != null) {
+						try {
+							int i = 0;
+							while (tolko_ne_on.getRealName().equals(p.getRealName()) == true || i >= 30) {
+								if (i >= 30)
+									break;
+								p = plugin.getOnlineFakePlayers()
+										.get(plugin.cfg.getRandom(0, plugin.getOnlineFakePlayers().size() - 1));
+								i++;
+							}
+							if (i >= 15)
+								p = tolko_ne_on;
+						} catch (Exception e) {
+							e.printStackTrace();
+							p = tolko_ne_on;
 						}
+					}
 					Bukkit.broadcastMessage(plugin.cfg.getStringValue("ChatMessageFormat")
 							.replaceAll("%prefix%", p.getChatPrefix()).replaceAll("%name%", p.getRealName())
 							.replaceAll("%suffix%", p.getChatSuffix()).replaceAll("%msg%", msg));
@@ -145,7 +158,7 @@ public class Dialog {
 	public Boolean isEnd() {
 		return this.isEnd;
 	}
-	
+
 	public Boolean isOtlStart() {
 		return this.isOtlStart;
 	}
